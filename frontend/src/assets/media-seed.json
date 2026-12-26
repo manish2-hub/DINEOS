@@ -1,0 +1,3 @@
+{ "dishes": ["paneer-tikka","butter-chicken","dal-makhani","veg-biryani","chicken-biryani","masala-dosa","butter-naan","gulab-jamun","masala-chai","cold-coffee"],
+  "categories": ["starters","mains","breads","rice","desserts","beverages","default"],
+  "interior": ["login-hero","outlet-hero"] }

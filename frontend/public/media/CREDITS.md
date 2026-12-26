@@ -1,0 +1,20 @@
+- dishes/paneer-tikka.jpg: Paneer_tikka.jpg | Meghana Mohanty | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Paneer_tikka.jpg
+- dishes/butter-chicken.jpg: Butter_Chicken_&_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg | Yuvraj Singh 97 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg
+- dishes/dal-makhani.jpg: Punjabi_style_Dal_Makhani.jpg | Radhikamprabhu82 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Punjabi_style_Dal_Makhani.jpg
+- dishes/veg-biryani.jpg: "Hyderabadi_Dum_Biryani".jpg | Mahi Tatavarty | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%22Hyderabadi_Dum_Biryani%22.jpg
+- dishes/chicken-biryani.jpg: Hyderabadi_Chicken_Biryani.jpg | Garrett Ziegler from New York, United States | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Hyderabadi_Chicken_Biryani.jpg
+- categories/breads.jpg: 2020-05-08_19_34_28_Chapati_being_made_in_a_pan_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg | Famartin | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2020-05-08_19_34_28_Chapati_being_made_in_a_pan_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg
+- categories/desserts.jpg: Basavanagudi_Kadalekai_Parishe_(2025)_Bangalore_(86).jpg | Gpkp | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Basavanagudi_Kadalekai_Parishe_(2025)_Bangalore_(86).jpg
+- categories/beverages.jpg: Salt_lassi.jpg | Raksanand | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Salt_lassi.jpg
+- categories/default.jpg: Vegetarian_Curry.jpeg | GracinhaMarco Abundo | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Vegetarian_Curry.jpeg
+- dishes/masala-dosa.jpg: Masala_Dosa_2023.jpg | Yakshitha | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Masala_Dosa_2023.jpg
+- dishes/butter-naan.jpg: Annapurna_Naan.jpg | snowpea&amp;bokchoi | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Annapurna_Naan.jpg
+- dishes/gulab-jamun.jpg: Gulab-jamun-wallpaper-1.jpg | Sapra5379 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gulab-jamun-wallpaper-1.jpg
+- dishes/masala-chai.jpg: Chai_In_Sakora.jpg | Dadhichbittu007 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Chai_In_Sakora.jpg
+- dishes/cold-coffee.jpg: Affogato_al_Caffe.jpg | Richard Huber | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Affogato_al_Caffe.jpg
+- categories/starters.jpg: Samosas,_snack_food_at_Wikipedia's_16th_Birthday_celebration_in_Chittagong_(01).jpg | Moheen Reeyad | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Samosas,_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_(01).jpg
+- categories/mains.jpg: Tradtional_Thali.jpg | VinPrasad | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Tradtional_Thali.jpg
+- categories/rice.jpg: Koh_Mak,_Thailand,_Fried_rice_with_seafood,_Thai_fried_rice.jpg | Vyacheslav Argenberg | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Koh_Mak,_Thailand,_Fried_rice_with_seafood,_Thai_fried_rice.jpg
+- dishes/samosa.jpg: Samosas,_snack_food_at_Wikipedia's_16th_Birthday_celebration_in_Chittagong_(01).jpg | Moheen Reeyad | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Samosas,_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_(01).jpg
+- interior/login-hero.jpg: Restaurant in Place D'Youville, Quebec City.jpg | Wilfredo Rodríguez (Wilfredor) | CC0 | https://commons.wikimedia.org/wiki/File:Restaurant_in_Place_D%27Youville,_Quebec_City.jpg
+- interior/outlet-hero.jpg: Restaurant room of Amantaka luxury Resort & Hotel in Luang Prabang Laos.jpg | Basile Morin | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg

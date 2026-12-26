@@ -1,0 +1,6 @@
+body { margin: 0; font-family: "Instrument Sans", system-ui, sans-serif; font-size: 14px; background: #FAF7F2; color: #242B30; }
+header { background: #181615; color: #fff; padding: 16px; }
+main { max-width: 360px; margin: 32px auto; padding: 0 16px; }
+input, button { box-sizing: border-box; width: 100%; min-height: 44px; margin-bottom: 12px; padding: 0 12px; border: 1px solid #d5d8da; border-radius: 8px; font: inherit; }
+button { background: #C85A32; color: #fff; border: 0; cursor: pointer; }
+.error { color: #B91C1C; }

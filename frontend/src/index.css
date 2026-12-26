@@ -1,0 +1,33 @@
+@layer theme, base, legacy, components, utilities;
+@import "tailwindcss";
+@import "./styles.css" layer(legacy);
+@import "./staff.css" layer(legacy);
+@import "./premium.css" layer(legacy);
+
+:root {
+  --background: #FAF7F2; --foreground: #181615; --card: #FFFFFF; --sidebar: #181615;
+  --primary: #C85A32; --primary-foreground: #FFFFFF; --accent: #F6EAE4; --border: #E7E1D8;
+  --muted-foreground: #6B6560; --ring: #C85A32; --radius: 0.625rem;
+  --paid: #1F6F54; --pending: #B45309; --void: #B91C1C; --kds: #0E1114;
+}
+@theme inline {
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --color-background: var(--background); --color-foreground: var(--foreground); --color-card: var(--card);
+  --color-sidebar: var(--sidebar); --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent); --color-border: var(--border); --color-muted-foreground: var(--muted-foreground);
+  --color-ring: var(--ring); --color-paid: var(--paid); --color-pending: var(--pending); --color-void: var(--void); --color-kds: var(--kds);
+  --radius-lg: var(--radius); --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Remaining management screens: usable on a phone without sideways page scroll */
+@layer components {
+  .app .body { min-width: 0; }
+  .app .panel { overflow-x: auto; border-radius: 0.875rem; }
+  @media (max-width: 720px) {
+    .app .panel form { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+    .app .panel form > * { width: 100%; margin: 0; }
+    .app .panel table { font-size: 14px; }
+    .app .row.line { flex-wrap: wrap; }
+    .app .split, .app .wide, .app .stats { grid-template-columns: minmax(0, 1fr); }
+  }
+}

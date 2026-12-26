@@ -1,0 +1,50 @@
+# DineOS API
+Base: /api/v1/. JWT: POST auth/login/ (email, password), then `Authorization: Bearer <access>`.
+Public routes need no login. platform/ routes need a superuser.
+
+- `public/<str:token>/`
+- `outlets/<int:outlet_id>/tables/`
+- `outlets/<int:outlet_id>/menu/`
+- `outlets/<int:outlet_id>/dashboard/`
+- `outlets/<int:outlet_id>/orders/`
+- `outlets/<int:outlet_id>/orders/<int:order_id>/items/`
+- `outlets/<int:outlet_id>/orders/<int:order_id>/assign/`
+- `outlets/<int:outlet_id>/orders/<int:order_id>/lines/<int:line_id>/advance/`
+- `outlets/<int:outlet_id>/orders/<int:order_id>/<str:name>/`
+- `outlets/<int:outlet_id>/payments/`
+- `outlets/<int:outlet_id>/payments/<int:payment_id>/refund/`
+- `outlets/<int:outlet_id>/tables/<int:table_id>/order/`
+- `outlets/<int:outlet_id>/tables/<int:table_id>/bill/`
+- `outlets/<int:outlet_id>/staff/`
+- `outlets/<int:outlet_id>/tables/<int:table_id>/`
+- `outlets/<int:outlet_id>/tables/<int:table_id>/rotate-qr/`
+- `outlets/<int:outlet_id>/add-outlet/`
+- `register/`
+- `platform/plans/`
+- `platform/plans/<int:plan_id>/`
+- `outlets/<int:outlet_id>/menu/<int:item_id>/options/`
+- `outlets/<int:outlet_id>/options/<int:option_id>/`
+- `outlets/<int:outlet_id>/menu/<int:item_id>/recipe/`
+- `outlets/<int:outlet_id>/stock/`
+- `outlets/<int:outlet_id>/stock/<int:stock_id>/adjust/`
+- `outlets/<int:outlet_id>/tables/<int:table_id>/discount/`
+- `outlets/<int:outlet_id>/tables/<int:table_id>/split/`
+- `auth/password/`
+- `auth/logout/`
+- `auth/reset/`
+- `auth/reset/confirm/`
+- `outlets/<int:outlet_id>/menu/<int:item_id>/image/`
+- `outlets/<int:outlet_id>/reports/items/`
+- `outlets/<int:outlet_id>/staff/<int:member_id>/`
+- `outlets/<int:outlet_id>/menu/<int:item_id>/`
+- `outlets/<int:outlet_id>/settings/`
+- `outlets/<int:outlet_id>/invoices/`
+- `outlets/<int:outlet_id>/invoices/<int:invoice_id>/`
+- `outlets/<int:outlet_id>/reports/sales/`
+- `public/<str:token>/status/`
+- `public/<str:token>/request-bill/`
+- `platform/tenants/`
+- `platform/tenants/<int:tenant_id>/`
+- `platform/outlets/<int:outlet_id>/subscription/`
+- `platform/stats/`
+- `platform/audit/`
