@@ -55,3 +55,6 @@ urlpatterns = [
     path("platform/stats/", v.stats),
     path("platform/audit/", v.audit_log),
 ]
+
+from . import leads
+urlpatterns += [path("public-leads/", leads.lead)]

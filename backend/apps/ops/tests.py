@@ -264,3 +264,11 @@ class UploadedMediaServedTest(__import__("django.test").test.SimpleTestCase):
             m = resolve("/media/menu/a.jpg")
             r = m.func(__import__("django.test").test.RequestFactory().get("/"), path=m.kwargs["path"], document_root=d)
             self.assertEqual(b"".join(r.streaming_content), b"x")
+
+class LeadTest(__import__("django.test").test.TestCase):
+    def test_demo_request_is_saved_and_checked(self):
+        from apps.ops.models import Lead
+        good = {"name": "A", "restaurant": "B", "city": "C", "phone": "9876543210"}
+        self.assertEqual(self.client.post("/api/v1/public-leads/", good).status_code, 201)
+        self.assertEqual(self.client.post("/api/v1/public-leads/", {**good, "phone": "abc"}).status_code, 400)
+        self.assertEqual(Lead.objects.count(), 1)
