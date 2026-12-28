@@ -253,3 +253,14 @@ class LiveTests(TransactionTestCase):
             await good.disconnect()
 
         async_to_sync(flow)()
+
+
+class UploadedMediaServedTest(__import__("django.test").test.SimpleTestCase):
+    def test_photo_is_served_with_debug_off(self):
+        import tempfile, pathlib
+        from django.urls import resolve
+        with tempfile.TemporaryDirectory() as d:
+            pathlib.Path(d, "menu").mkdir(); pathlib.Path(d, "menu", "a.jpg").write_bytes(b"x")
+            m = resolve("/media/menu/a.jpg")
+            r = m.func(__import__("django.test").test.RequestFactory().get("/"), path=m.kwargs["path"], document_root=d)
+            self.assertEqual(b"".join(r.streaming_content), b"x")

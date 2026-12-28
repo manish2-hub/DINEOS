@@ -3,6 +3,7 @@ import type { Api } from "./manage";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { uploadDishImage } from "@/lib/media";
 import { slug } from "@/assets/mediaManifest";
 
 const t = (category: string, list: string) => list.split(",").map((p) => { const [name, price, station] = p.split(":"); return { category, name, price, station: station || "KITCHEN" }; });
@@ -27,8 +28,7 @@ export default function BulkAdd({ api, outlet, menu, done }: { api: Api; outlet:
       const item = menu.find((m) => slug(m.name) === slug(f.name.replace(/\.[^.]+$/, "")));
       if (!item) { missed.push(f.name); continue; }
       setNote(`Uploading ${n + 1} of ${files.length}…`);
-      const body = new FormData(); body.append("image", f);
-      try { await api(`${base}menu/${item.id}/image/`, body); ok++; } catch { missed.push(f.name); }
+      try { await uploadDishImage(api, outlet, item.id, f); ok++; } catch { missed.push(f.name); }
     }
     return `${ok} photos added.${missed.length ? ` Not matched or rejected: ${missed.join(", ")}` : ""}`;
   });
@@ -46,7 +46,7 @@ export default function BulkAdd({ api, outlet, menu, done }: { api: Api; outlet:
           <option value="">Use a ready menu…</option>{Object.keys(TEMPLATES).map((k) => <option key={k}>{k}</option>)}</select></div>
       <div className="flex flex-col gap-2"><b>2. Photos</b>
         <label className={pick}>Choose many photos<input type="file" multiple accept="image/jpeg,image/png,image/webp" disabled={busy} className="sr-only" onChange={(e) => { const f = [...(e.target.files ?? [])]; e.target.value = ""; if (f.length) photos(f); }} /></label>
-        <span className="text-sm text-muted-foreground">Name each file like the dish, e.g. paneer-tikka.jpg (2 MB each).</span></div>
+        <span className="text-sm text-muted-foreground">Name each file like the dish, e.g. paneer-tikka.jpg (large photos are resized).</span></div>
       <form onSubmit={tables} className="m-0 flex flex-col gap-2"><b>3. Tables</b>
         <div className="flex gap-2"><Input name="start" type="number" min="1" max="999" placeholder="From" required /><Input name="end" type="number" min="1" max="999" placeholder="To" required /></div>
         <Input name="floor" placeholder="Floor (optional)" /><Button disabled={busy}>Add tables</Button></form>

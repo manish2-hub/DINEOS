@@ -4,7 +4,7 @@ import "./customer.css";
 import { DishImage } from "@/components/DishImage";
 
 type Item = { id: number; category: string; name: string; price: number | string; image?: string | null; options?: { id: number; kind: string; name: string; price: number }[] };
-type Menu = { outlet: string; table: string; menu: Item[] };
+type Menu = { restaurant: string; banner?: string | null; outlet: string; table: string; menu: Item[] };
 // crypto.randomUUID is unavailable over plain http on a phone
 const newKey = () => `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 const rupees = (n: number | string) => `₹${Number(n).toFixed(2)}`;
@@ -93,19 +93,24 @@ export default function Customer({ token }: { token: string }) {
     : <button className="add" onClick={() => change(i.id, 1)}><Plus size={16} /> Add</button>;
 
   return <div className="c">
-    <header>
-      <div><h1>{data.outlet}</h1><p>Table {data.table}</p></div>
-      {status && <button onClick={() => setView("orders")}><ReceiptText size={18} /> My order</button>}
-      <label><Search size={18} /><input placeholder="Search dishes" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
+    <header style={data.banner ? { backgroundImage: `linear-gradient(rgb(24 22 21 / .45), rgb(24 22 21 / .92)), url(${data.banner})` } : undefined}>
+      <div className="top"><span className="table">Table {data.table}</span>
+        {status && <button onClick={() => setView("orders")}><ReceiptText size={16} /> My order</button>}</div>
+      <h1>{data.restaurant}</h1>
+      {/* a branch name such as "1" or one equal to the restaurant name adds nothing */}
+      {data.outlet !== data.restaurant && !/^\d+$/.test(data.outlet) && <p>{data.outlet}</p>}
+      <label><Search size={18} /><input placeholder="Search dishes" aria-label="Search dishes" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
     </header>
-    <nav>{categories.map((c) => <button key={c} className={c === category ? "on" : ""} aria-pressed={c === category} onClick={() => setCategory(c)}><DishImage name={c} category={c} src={data.menu.find((i) => i.category === c)?.image} className="size-14 rounded-full" />{c}</button>)}</nav>
+    <nav>{categories.map((c) => <button key={c} className={c === category ? "on" : ""} aria-pressed={c === category} onClick={() => setCategory(c)}>{c}</button>)}</nav>
     <main>
       {!shown.length && <p className="state">No dishes found.</p>}
-      {shown.map((i) => <article key={i.id}>
-        <DishImage id={i.id} name={i.name} category={i.category} src={i.image} className="art aspect-[4/3] w-full" />
-        <h3>{i.name}</h3><small>{i.category}{!!i.options?.length && " · Customisable"}</small>
-        <div className="buy"><b>{rupees(i.price)}</b>{stepper(i)}</div>
-      </article>)}
+      {categories.slice(1).filter((c) => shown.some((i) => i.category === c)).map((c) => <section key={c}>
+        <h2>{c}</h2>
+        <div className="list">{shown.filter((i) => i.category === c).map((i) => <article key={i.id}>
+          <div className="info"><h3>{i.name}</h3><b>{rupees(i.price)}</b>{!!i.options?.length && <small>Customisable</small>}</div>
+          <div className="media"><DishImage id={i.id} name={i.name} category={i.category} src={i.image} className="art" />{stepper(i)}</div>
+        </article>)}</div>
+      </section>)}
     </main>
     {count > 0 && !view && <button className="bar" onClick={() => setView("cart")}><span><ShoppingBag size={18} /> {count} item{count > 1 && "s"}</span><span>View cart, {rupees(total)}</span></button>}
     {view && <div className="shade"><section role="dialog" aria-modal="true">

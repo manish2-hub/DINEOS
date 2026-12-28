@@ -12,7 +12,9 @@ export function useMediaOverride(key: string) {
 
 /** Storage adapter: swap this implementation for Cloudinary or S3 presigned uploads. */
 export type MediaUploader = (api: Api, outlet: number, itemId: number, file: File) => Promise<{ image: string }>;
-export const uploadDishImage: MediaUploader = (api, outlet, itemId, file) => {
+export const uploadDishImage: MediaUploader = async (api, outlet, itemId, file) => {
+  // Phone photos are often over the 2 MB limit (and nginx allows 1 MB by default), so shrink them first.
+  if (file.size > 900_000) file = new File([await (await fetch(await shrinkImage(file, 1400))).blob()], "photo.jpg", { type: "image/jpeg" });
   const body = new FormData();
   body.append("image", file);
   return api(`outlets/${outlet}/menu/${itemId}/image/`, body);

@@ -44,3 +44,19 @@
 .r-row { display: flex; justify-content: space-between; text-align: left; }
 .r-bold { font-weight: 700; font-size: 15px; }
 @media print { .receipt.thermal { width: 72mm; max-width: 72mm; margin: 0; border: 0; padding: 0; } }
+
+/* Menu page */
+.mp-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.mp-bar > input, .mp-bar > select { flex: 1; min-width: 140px; }
+.mp-cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; }
+.app .mp-cats button { flex: none; background: #fff; color: #181615; border: 1px solid #E7E1D8; border-radius: 999px; }
+.app .mp-cats button.on { background: #181615; color: #fff; }
+.mp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.mp-grid article { display: flex; flex-direction: column; background: #fff; border: 1px solid #E7E1D8; border-radius: 12px; overflow: hidden; }
+.mp-grid article.off .mp-body, .mp-grid article.off img { opacity: .45; }
+.mp-photo { position: relative; display: block; aspect-ratio: 16/10; cursor: pointer; }
+.mp-photo > span:last-of-type { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 6px; align-items: center; padding: 6px 10px; border-radius: 8px; background: rgb(0 0 0 / .65); color: #fff; font-size: 12px; }
+.mp-photo:focus-within { outline: 2px solid #C85A32; }
+.mp-body { flex: 1; padding: 12px 12px 0; } .app .mp-body h3 { margin: 0; font-size: 15px; text-transform: none; letter-spacing: 0; color: #181615; }
+.mp-body p { margin: 2px 0 6px; font-size: 12px; color: #6B6560; }
+.mp-actions { display: flex; flex-wrap: wrap; gap: 2px 8px; padding: 8px 12px; }

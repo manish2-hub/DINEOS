@@ -16,5 +16,7 @@ urlpatterns = [
 ]
 
 from django.conf import settings
-from django.conf.urls.static import static
-urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)  # development only
+from django.urls import re_path
+from django.views.static import serve
+# Uploaded photos must also load when DEBUG is off (static() would silently serve nothing).
+urlpatterns += [re_path(r"^media/(?P<path>(?:menu|banners|site)/[^/]+)$", serve, {"document_root": settings.MEDIA_ROOT})]

@@ -76,7 +76,8 @@ def public(request, token):
     t = get_object_or_404(Table, qr_token=token, outlet__tenant__status="ACTIVE", active=True)
     if request.method == "GET":
         items = MenuItem.objects.filter(outlet=t.outlet, available=True).prefetch_related("options")
-        return Response({"outlet": t.outlet.name, "table": t.label, "menu": [
+        return Response({"restaurant": t.outlet.tenant.name, "banner": t.outlet.banner.url if t.outlet.banner else None,
+            "outlet": t.outlet.name, "table": t.label, "menu": [
             {"id": m.id, "category": m.category, "name": m.name, "price": float(m.price), "image": m.image.url if m.image else None, "options": [
                 {"id": o.id, "kind": o.kind, "name": o.name, "price": float(o.price)}
                 for o in m.options.all() if o.active]} for m in items]})

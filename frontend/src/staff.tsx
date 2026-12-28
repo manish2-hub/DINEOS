@@ -9,6 +9,7 @@ import Kitchen from "./kitchen";
 import { Photo } from "@/components/DishImage";
 import Counter from "./counter";
 import Setup from "./setup";
+import MenuPage from "./menupage";
 import Waiter from "./waiter";
 import { Account, ResetForm } from "./account";
 import { LayoutDashboard, Store, Layers, ReceiptText, ClipboardList, ChefHat, SlidersHorizontal, BarChart3, Users, Package, Settings as Cog, LogOut, UtensilsCrossed, Menu as More, Plug } from "lucide-react";
@@ -57,9 +58,9 @@ async function session(refresh: string, access = ""): Promise<User> {
   return { id: Number(claims(access).user_id), email: me.email, role: me.memberships[0].role, outlet: outlets[0].id, outlets, api, token, logout };
 }
 
-const PAGES: Record<string, string[]> = { SUPER: ["Dashboard", "Restaurants", "Plans", "Revenue", "Audit logs", "Integrations"], OWNER: ["Dashboard", "Setup", "Billing", "Reports", "Team", "Inventory", "Integrations", "Settings"], MANAGER: ["Dashboard", "Setup", "Billing", "Reports", "Inventory"], WAITER: ["Orders"], KITCHEN: ["Kitchen"], CASHIER: ["Billing"] };
+const PAGES: Record<string, string[]> = { SUPER: ["Dashboard", "Restaurants", "Plans", "Revenue", "Audit logs", "Integrations"], OWNER: ["Dashboard", "Menu", "Setup", "Billing", "Reports", "Team", "Inventory", "Integrations", "Settings"], MANAGER: ["Dashboard", "Menu", "Setup", "Billing", "Reports", "Inventory"], WAITER: ["Orders"], KITCHEN: ["Kitchen"], CASHIER: ["Billing"] };
 
-const ICONS: Record<string, any> = { Revenue: BarChart3, "Audit logs": ClipboardList, Overview: LayoutDashboard, Dashboard: LayoutDashboard, Restaurants: Store, Plans: Layers, Billing: ReceiptText, Integrations: Plug, Orders: ClipboardList, Kitchen: ChefHat, Setup: SlidersHorizontal, Reports: BarChart3, Team: Users, Inventory: Package, Settings: Cog };
+const ICONS: Record<string, any> = { Revenue: BarChart3, "Audit logs": ClipboardList, Overview: LayoutDashboard, Dashboard: LayoutDashboard, Restaurants: Store, Plans: Layers, Billing: ReceiptText, Integrations: Plug, Orders: ClipboardList, Kitchen: ChefHat, Menu: UtensilsCrossed, Setup: SlidersHorizontal, Reports: BarChart3, Team: Users, Inventory: Package, Settings: Cog };
 
 export default function Staff() {
   const [user, setUser] = useState<User | null>(null);
@@ -105,6 +106,7 @@ export default function Staff() {
         {page === "Orders" && <Waiter key={user.outlet} api={user.api} outlet={user.outlet} me={user.id} />}
         {page === "Kitchen" && <Kitchen key={user.outlet} api={user.api} outlet={user.outlet} />}
         {page === "Billing" && <Counter key={user.outlet} api={user.api} outlet={user.outlet} role={user.role} />}
+        {page === "Menu" && <MenuPage key={user.outlet} api={user.api} outlet={user.outlet} />}
         {page === "Setup" && <Setup key={user.outlet} api={user.api} outlet={user.outlet} />}
       </div>
     </div>
