@@ -28,7 +28,7 @@ async function send(path: string, token: string, body?: object, method = body ? 
 }
 async function read(res: Response) {
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.detail ?? `Request failed (${res.status})`);
+  if (!res.ok) throw new Error(data.detail ?? (Object.values(data ?? {}).flat().filter((v) => typeof v === "string").join(" ") || `Request failed (${res.status})`));
   return data;
 }
 

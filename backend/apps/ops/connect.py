@@ -162,13 +162,22 @@ def read_rows(request):
     try:
         if f.name.lower().endswith(".xlsx"):
             from openpyxl import load_workbook
-            values = load_workbook(f, read_only=True, data_only=True).active.iter_rows(values_only=True)
-            head = [str(c or "").strip().lower() for c in next(values)]
-            return [dict(zip(head, r)) for r in values if any(c not in (None, "") for c in r)]
-        reader = csv.DictReader(io.StringIO(f.read().decode("utf-8-sig")))
-        return [{(k or "").strip().lower(): v for k, v in r.items()} for r in reader]
+            book = load_workbook(f, read_only=True, data_only=True)
+            # the tab that was open when the file was saved, else the first tab that looks like a menu
+            tables = ([tuple(r) for r in ws.iter_rows(values_only=True)] for ws in [book.active, *book.worksheets])
+        else:
+            tables = [list(csv.reader(io.StringIO(f.read().decode("utf-8-sig"))))]
+        for table in tables:
+            for at, row in enumerate(table[:10]):  # titles may sit above the header
+                head = [str(c or "").strip().lower() for c in row]
+                head = ["name" if h in ("item_name", "item name", "item") else h for h in head]
+                if {"category", "name", "price"} <= set(head):
+                    rows = [dict(zip(head, r)) for r in table[at + 1:] if any(c not in (None, "") for c in r)]
+                    off = lambda r: str(r.get("is_available", "")).strip().lower() in ("false", "no", "0")
+                    return [{**r, "_row": at + 2 + n, "_available": not off(r)} for n, r in enumerate(rows)]
     except Exception:
-        raise ValidationError("The file could not be read. Use the sample format (.xlsx or .csv).")
+        raise ValidationError({"detail": "The file could not be read. Use .xlsx or .csv."})
+    raise ValidationError({"detail": "No header row found. The file needs the columns category, name (or item_name) and price."})
 
 @api_view(["POST"])
 @transaction.atomic
@@ -179,6 +188,7 @@ def import_menu(request, outlet_id):
         raise ValidationError("Send between 1 and 1000 items.")
     clean, errors, seen = [], [], set()
     for n, r in enumerate(rows, 2):
+        n = r.get("_row", n) if isinstance(r, dict) else n
         get = lambda k: str(r.get(k) if isinstance(r, dict) and r.get(k) is not None else "").strip()
         name, category, station = get("name"), get("category"), get("station").upper() or "KITCHEN"
         try:
@@ -193,9 +203,10 @@ def import_menu(request, outlet_id):
         seen.add(name.lower())
         if problem:
             errors.append(f"Row {n}: {problem}")
-        clean.append((name, {"category": category, "price": price, "station": station}))
+        extra = {"available": r["_available"]} if isinstance(r, dict) and "is_available" in r else {}
+        clean.append((name, {"category": category, "price": price, "station": station, **extra}))
     if errors:  # nothing is saved unless every row is good
-        raise ValidationError("; ".join(errors[:10]))
+        raise ValidationError({"detail": "Nothing was imported. " + "; ".join(errors[:10])})
     Outlet.objects.select_for_update(no_key=True).get(pk=o.pk)
     old = {m.name.lower(): m for m in MenuItem.objects.filter(outlet=o)}
     added = 0

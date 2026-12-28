@@ -174,6 +174,18 @@ class OpsTests(TestCase):
         self.assertEqual(self.api.post(self.url + "tables/bulk/", {"start": 1, "end": 9}).status_code, 403)
         self.assertEqual(self.api.post(self.url + "tables/bulk/", {"start": 1, "end": 5}).json(), {"added": 4})
 
+    def test_excel_with_title_row_and_item_name(self):
+        import io
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from openpyxl import Workbook
+        book, buf = Workbook(), io.BytesIO()
+        for row in (["My menu"], ["category", "item_name", "price", "station", "is_available"], ["c", "Lassi", 80, "Bar", False]):
+            book.active.append(row)
+        book.save(buf)
+        res = self.api.post(self.url + "menu/import/", {"file": SimpleUploadedFile("m.xlsx", buf.getvalue())}, format="multipart")
+        self.assertEqual(res.json(), {"added": 1, "updated": 0})
+        self.assertFalse(MenuItem.objects.get(name="Lassi").available)
+
     def test_integration_secrets_stay_hidden_and_private_urls_are_refused(self):
         from apps.ops.models import Integration
         url = self.url + "integrations/razorpay/"
