@@ -6,3 +6,11 @@
 .site h1, .site h2, .site h3 { letter-spacing: -.03em; line-height: 1.12; }
 .site { display: flex; flex-direction: column; }
 .site > main { flex: 1; }
+
+/* Peach Sorbet, scoped to the website so the app theme is untouched */
+.site { --color-primary: #C24D33; --primary: #C24D33; background: linear-gradient(#FFF4EF, #FAF7F2 50%, #FFF4EF); }
+.site header { background: #FFF4EFf5; }
+.site .warm { background: linear-gradient(135deg, #181615 50%, #7A2E1E); color: #fff; }
+.site h1, .site h2 { letter-spacing: -.04em; }
+.site :focus-visible { outline: 3px solid #C24D33; outline-offset: 2px; }
+.site .warm :focus-visible { outline-color: #FFD6C2; }
